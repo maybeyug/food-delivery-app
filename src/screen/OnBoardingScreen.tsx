@@ -12,7 +12,7 @@ import {
 import * as React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import Ionicons from '@expo/vector-icons/Ionicons'
-
+import { useNavigation } from '@react-navigation/native'
 
 import { colors } from '../theme/color'
 
@@ -56,6 +56,7 @@ const OnBoardingScreen = () => {
     const [currentIndex, setCurrentIndex] = React.useState(0)
     const {width} = Dimensions.get('window')
     const flatListRef = React.useRef<FlatList>(null)
+    const navigation = useNavigation<any>()
 
     // console.log(width)
 
@@ -116,7 +117,7 @@ const OnBoardingScreen = () => {
                         <>
                             <Pressable 
                                 style={styles.secBtn}
-                                
+                                 onPress={()=>navigation.navigate('Login')}
                             >
                             <Text style={styles.secBtnText}>{item.secondaryBtn}</Text>
                         </Pressable>
@@ -138,7 +139,7 @@ const OnBoardingScreen = () => {
                         <>                        
                             <Pressable 
                                 style={styles.primaryBtnAlternative}
-                            
+                                onPress={()=>navigation.navigate('Login')}
                             >
                                 <Text style={styles.primaryBtnText}>
                                     {item.primaryBtn}
