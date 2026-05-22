@@ -1,9 +1,19 @@
-import { FlatList, Image, Pressable, StatusBar, StyleSheet, Text, View,Dimensions } from 'react-native'
+import { 
+    FlatList, 
+    Image, 
+    Pressable, 
+    StatusBar, 
+    StyleSheet, 
+    Text, 
+    View,
+    Dimensions 
+} from 'react-native'
+
 import * as React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import Ionicons from '@expo/vector-icons/Ionicons'
 
 import { colors } from '../theme/color'
-import Ionicons from '@expo/vector-icons/Ionicons'
 
 
 

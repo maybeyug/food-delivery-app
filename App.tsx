@@ -12,6 +12,7 @@ import {
   InriaSerif_400Regular,
   InriaSerif_700Bold,
 } from '@expo-google-fonts/inria-serif'
+import LoginScreen from './src/screen/LoginScreen';
 
 
 export default function App() {
@@ -28,7 +29,8 @@ export default function App() {
   }
   return (
     <>
-    <OnBoardingScreen />
+    {/* <OnBoardingScreen /> */}
+    <LoginScreen />
     </>
   );
 }
