@@ -1,5 +1,3 @@
-import { StyleSheet, Text, View } from 'react-native';
-import OnBoardingScreen from './src/screen/OnBoardingScreen';
 import { useFonts } from 'expo-font'
 
 import {
@@ -12,7 +10,10 @@ import {
   InriaSerif_400Regular,
   InriaSerif_700Bold,
 } from '@expo-google-fonts/inria-serif'
-import LoginScreen from './src/screen/LoginScreen';
+import LoginScreen from './src/screen/LoginScreen'
+
+import { RootNavigation } from './src/navigation/RootNavigatorSetup'
+
 
 
 export default function App() {
@@ -27,19 +28,6 @@ export default function App() {
   if (!fontsLoaded) {
     return null
   }
-  return (
-    <>
-    {/* <OnBoardingScreen /> */}
-    <LoginScreen />
-    </>
-  );
+  return <RootNavigation />
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

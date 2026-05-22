@@ -1,6 +1,5 @@
 export function formatPhoneNumber(value:string):string{
     const originalValue = value.replace(/\D/g, '')
-    console.log("Supp bitch")
     
     let formatted = originalValue
     if(originalValue.length>3){

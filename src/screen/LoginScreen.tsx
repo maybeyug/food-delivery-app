@@ -8,7 +8,7 @@ import { formatPhoneNumber } from '../utility/formatPhoneNumber'
 const LoginScreen = () => {
     const [phoneNumber,setPhoneNumber] = React.useState("")
     const {width,height} = Dimensions.get('window')
-    console.log("Hello there",phoneNumber)
+    // console.log("Hello there",phoneNumber)
     // console.log(`height: ${height} and width ${width}`)
 
   return (

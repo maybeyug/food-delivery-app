@@ -13,8 +13,8 @@ import * as React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import Ionicons from '@expo/vector-icons/Ionicons'
 
-import { colors } from '../theme/color'
 
+import { colors } from '../theme/color'
 
 
 
@@ -51,10 +51,12 @@ const onBoardingContent = [
     },
 ]
 
+
 const OnBoardingScreen = () => {
     const [currentIndex, setCurrentIndex] = React.useState(0)
     const {width} = Dimensions.get('window')
     const flatListRef = React.useRef<FlatList>(null)
+
     // console.log(width)
 
   return (
@@ -105,14 +107,17 @@ const OnBoardingScreen = () => {
             </View>
             <View>
                 <View style={styles.content}>
-                    <Text style={{fontFamily:'inriaBold',fontSize:18}}>{item.text.first}</Text>
+                    <Text style={{fontFamily:'InriaSerif_700Bold',fontSize:18}}>{item.text.first}</Text>
                     <Text style={{fontFamily:'Sora_700Bold',fontSize:22}}>{item.text.punchLine}</Text>
                 </View>
                 <View style={styles.btnContainer}>
                     { 
                     item.secondaryBtn ? 
                         <>
-                            <Pressable style={styles.secBtn}>
+                            <Pressable 
+                                style={styles.secBtn}
+                                
+                            >
                             <Text style={styles.secBtnText}>{item.secondaryBtn}</Text>
                         </Pressable>
                     
@@ -131,7 +136,10 @@ const OnBoardingScreen = () => {
                     </Pressable>
                         </> : 
                         <>                        
-                            <Pressable style={styles.primaryBtnAlternative}>
+                            <Pressable 
+                                style={styles.primaryBtnAlternative}
+                            
+                            >
                                 <Text style={styles.primaryBtnText}>
                                     {item.primaryBtn}
                                 </Text>
