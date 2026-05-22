@@ -2,14 +2,30 @@ import { KeyboardAvoidingView, Pressable, StyleSheet,Dimensions, Text, TextInput
 import React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import Ionicons from '@expo/vector-icons/Ionicons'
+import { useNavigation } from '@react-navigation/native'
 import { colors } from '../theme/color'
 import { formatPhoneNumber } from '../utility/formatPhoneNumber'
 
+
 const LoginScreen = () => {
     const [phoneNumber,setPhoneNumber] = React.useState("")
+    const [error,setError] = React.useState(false)
     const {width,height} = Dimensions.get('window')
-    // console.log("Hello there",phoneNumber)
-    // console.log(`height: ${height} and width ${width}`)
+    const navigation = useNavigation<any>()
+
+    function handlePress(){
+        if(phoneNumber.length !== 12){
+           setError(true)
+        }else{
+            navigation.navigate('OtpScreen',{user:{
+                phoneNumber
+            }})
+        }
+    }
+    function handleOnChange(value:string){
+        setError(false)
+        setPhoneNumber(formatPhoneNumber(value))
+    }
 
   return (
     <SafeAreaView style={[styles.container,{width,height}]}>
@@ -17,7 +33,9 @@ const LoginScreen = () => {
             <View style={{height:"70%",justifyContent:"flex-end", paddingBottom:80}}>
                 <View style={styles.titleContainer}>
                     <Text style={styles.title}>A relationship always starts with</Text>
-                    <Text style={[styles.title,{color:colors.darkText}]}>phone number</Text>
+                    <Text style={[styles.title,{color:colors.darkText}]}>
+                        phone number
+                    </Text>
                 </View>
                 <View style={styles.inputContainer}>
                         <TextInput 
@@ -25,22 +43,28 @@ const LoginScreen = () => {
                             keyboardType="number-pad"
                             maxLength={12}
                             value={phoneNumber}
-                            onChangeText={(value)=>{setPhoneNumber(formatPhoneNumber(value))}
+                            onChangeText={(value)=>{handleOnChange(value)}
 
                             }
                             placeholderTextColor={colors.lightText}
                             style={styles.inputText}
                         />
+                        {error && (<View style={{paddingTop:4,alignItems:'center'}}>
+                            <Text style={{color:'red',fontSize:14,fontWeight:600 }}>
+                                Phone number must have 10 digit!
+                            </Text>
+                        </View>)}
                 </View>
                 
                 <View >
-                    <Pressable style={styles.btnContainer}>
+                    <Pressable style={styles.btnContainer}
+                    onPress={handlePress}
+                    >
                         <Text style={styles.btnText}>Send OTP</Text>
                         <Ionicons name="arrow-forward" size={16} color={colors.white} />
                     </Pressable>
                 </View>
         </View>
-
 
             <View style={styles.unpopularOpinion}>
                 <Text style={styles.uoHeading}>Unpopular Opinion</Text>
