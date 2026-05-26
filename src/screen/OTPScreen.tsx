@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import Ionicons from '@expo/vector-icons/Ionicons'
 import { colors } from '../theme/color'
 import { fonts } from '../theme/fonts'
-
+import { useNavigation } from '@react-navigation/native'
 
 const OTPScreen = ({route}:any) => {
     const {width,height} = Dimensions.get('window')
@@ -13,6 +13,7 @@ const OTPScreen = ({route}:any) => {
 
     const inputRefs = React.useRef<TextInput[]>([])
     const {phoneNumber} = route.params?.user
+    const navigation = useNavigation<any>()
 
     function handleChange(value:string,index:number){
         const newValue = [...otp]
@@ -81,7 +82,9 @@ const OTPScreen = ({route}:any) => {
                 </View>
                 
                 <View >
-                    <Pressable style={styles.btnContainer}>
+                    <Pressable style={styles.btnContainer}
+                    onPress={()=>navigation.navigate("Home")}
+                    >
                         <Text style={styles.btnText}>Submit OTP</Text>
                         <Ionicons name="arrow-forward" size={16} color={colors.white} />
                     </Pressable>
